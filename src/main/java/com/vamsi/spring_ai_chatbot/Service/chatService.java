@@ -36,5 +36,18 @@ public class chatService {
            }
 
 
+           public String reusablePrompts(String topic,String language){
+
+        return chatClient.prompt()
+                .system("You ara a java developer")
+                .user(user -> user
+                        .text("Explain {topic} in {language} in java")
+                        .param("topic",topic)
+                        .param("language",language))
+                .call()
+                .content();
+}
+
+
 
 }

@@ -2,6 +2,7 @@ package com.vamsi.spring_ai_chatbot.Controller;
 
 import com.vamsi.spring_ai_chatbot.Service.chatService;
 import com.vamsi.spring_ai_chatbot.dto.ChatRequest;
+import com.vamsi.spring_ai_chatbot.dto.ChatRequestTwoParam;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -21,5 +22,10 @@ public class chatController {
     @PostMapping("/reusablePrompt")
     public String reusable(@RequestBody ChatRequest request){
         return chatService.reusableprompt(request.message());
+    }
+
+    @PostMapping("/reusableprompts")
+    public String reusablePrompts(@RequestBody ChatRequestTwoParam chatrequest){
+        return chatService.reusablePrompts(chatrequest.topic(),chatrequest.language());
     }
 }

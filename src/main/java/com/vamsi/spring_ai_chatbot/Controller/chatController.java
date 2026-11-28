@@ -16,4 +16,10 @@ public class chatController {
     public String chat(@RequestBody ChatRequest request){
         return chatService.askAi(request.message());
     }
+      // reusable prompt - Prompt Template
+
+    @PostMapping("/reusablePrompt")
+    public String reusable(@RequestBody ChatRequest request){
+        return chatService.reusableprompt(request.message());
+    }
 }

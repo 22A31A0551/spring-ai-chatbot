@@ -28,4 +28,20 @@ public class chatController {
     public String reusablePrompts(@RequestBody ChatRequestTwoParam chatrequest){
         return chatService.reusablePrompts(chatrequest.topic(),chatrequest.language());
     }
-}
+
+    //Zero-Shot-Prompt
+    @PostMapping("/zeroshot")
+    public String zeroShotPrompt(@RequestBody ChatRequest chatRequest) {
+        return chatService.zeroShotPrompt(chatRequest.message());
+    }
+
+    //one short prompt
+    public String oneShortPrompt(@RequestBody  ChatRequest request){
+        return chatService.oneShortPrompt(request.message());
+    }
+    //few short prompt
+    @PostMapping("/fewshotpeompt")
+    public String fewShortPrompt(@RequestBody ChatRequest request){
+        return chatService.fewShotPrompt(request.message());
+    }
+ }

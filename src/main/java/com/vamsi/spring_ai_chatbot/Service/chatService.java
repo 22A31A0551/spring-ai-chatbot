@@ -47,7 +47,60 @@ public class chatService {
                 .call()
                 .content();
 }
+  //zero-shot Prompt
 
+    public String zeroShotPrompt(String topic){
+        return chatClient.prompt()
+                .user("Explain "+topic+" in java and provide example")
+                .call()
+                .content();
+    }
+    public String  oneShortPrompt(String review){
+        return chatClient.prompt()
+                .user(user ->user.text("""
+                    Classify customer reviews as Positive or Negative.
+
+                    Example:
+                    Review: "The product is excellent."
+                    Sentiment: Positive
+
+                    Now classify this review:
+                    Review: "{review}"
+                    Sentiment:
+                    """)
+                        .param("review", review))
+
+                .call()
+                .content();
+
+    }
+    //few shot prompt
+    public String fewShotPrompt(String review) {
+
+        return chatClient.prompt()
+                .user(user -> user.text("""
+                    Classify customer reviews as Positive or Negative.
+
+                    Example 1:
+                    Review: "The product is excellent."
+                    Sentiment: Positive
+
+                    Example 2:
+                    Review: "The product is terrible."
+                    Sentiment: Negative
+
+                    Example 3:
+                    Review: "I love this product."
+                    Sentiment: Positive
+
+                    Now classify this review:
+                    Review: "{review}"
+                    Sentiment:
+                    """)
+                        .param("review", review))
+                .call()
+                .content();
+    }
 
 
 }

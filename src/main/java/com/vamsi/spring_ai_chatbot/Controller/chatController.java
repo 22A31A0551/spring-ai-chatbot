@@ -3,6 +3,7 @@ package com.vamsi.spring_ai_chatbot.Controller;
 import com.vamsi.spring_ai_chatbot.Service.chatService;
 import com.vamsi.spring_ai_chatbot.dto.ChatRequest;
 import com.vamsi.spring_ai_chatbot.dto.ChatRequestTwoParam;
+import com.vamsi.spring_ai_chatbot.dto.JavaTopic;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -43,5 +44,9 @@ public class chatController {
     @PostMapping("/fewshotpeompt")
     public String fewShortPrompt(@RequestBody ChatRequest request){
         return chatService.fewShotPrompt(request.message());
+    }
+    @PostMapping("/Structop")
+    public JavaTopic structuredop(@RequestBody ChatRequest request){
+        return chatService.structuredoutput(request.message());
     }
  }

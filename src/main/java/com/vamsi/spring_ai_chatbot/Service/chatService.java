@@ -1,5 +1,6 @@
 package com.vamsi.spring_ai_chatbot.Service;
 
+import com.vamsi.spring_ai_chatbot.dto.JavaTopic;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
@@ -100,6 +101,18 @@ public class chatService {
                         .param("review", review))
                 .call()
                 .content();
+    }
+    // Structucterd output conversion using entity()
+
+    public JavaTopic structuredoutput(String topic){
+        return chatClient.prompt()
+                .system("you are an experienced java developer")
+                .user(user -> user
+                        .text("Explain {topic} in java."+
+                              "  provide its name ,definition ,features")
+                        .param("topic",topic))
+                .call()
+                .entity(JavaTopic.class);
     }
 
 
